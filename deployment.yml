@@ -1,0 +1,21 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mydp
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: dm
+  template:
+    metadata:
+      labels:
+        app: dm
+    spec:
+      containers:
+        - name: cont-1
+          image: saikiran0302/dm
+          ports:
+            - containerPort: 80
+
